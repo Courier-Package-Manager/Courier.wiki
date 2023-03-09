@@ -36,3 +36,53 @@ Get a specific package (needs to be a string object).
         eg: courier get "foo bar"
 
 Syntax: `courier get <package>`
+
+Install
+-------
+
+
+Install a specific package. Courier will search pip to see if 
+the package already exists, if not it will automatically install. 
+If a version is specified it will install that specific version.
+
+If Courier has detected that a package is installed but not up-to-date then
+it will automatically update without prompting the user.
+If package is more than one word use quotation marks
+
+courier install "foo bar"
+
+with version:
+courier install "foo bar" 3.4.5
+
+
+Syntax: `courier install <package> [version]`
+
+> Developer note: I'm planning to change force upgrade once future arguments are introduced.
+
+Menus
+-----
+A list of menus that can be called with courier <help> <menu>
+
+ - `general`                                  Default help menu | eg. courier <help>
+
+ - `help`                                     A more detailed help menu
+
+ - `development`                              Commands commonly used for management
+
+ - `testing`                                  Commands being introduced or fixed (unstable)
+
+ - `menus`                                    This help menu shown here
+
+Syntax: `courier help --list`
+
+Testing
+-------
+Commands that are currently under development or being introduced
+
+courier `codescan [--config <file>]` Auto install unmet dependencies from files
+
+Development
+-----------
+Commands used specifically for development purposes
+
+`courier --do-nothing`                    Run courier executable without any commands
